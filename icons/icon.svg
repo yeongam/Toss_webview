@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="orbA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e8eef8" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#9fadc4" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#0b0c0f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c8d2e2" stop-opacity=".34"/>
+      <stop offset=".5" stop-color="#7c8aa0" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#0b0c0f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".17"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".09"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8c98ac" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#e9eef6"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#0b0c0f"/>
+  <circle cx="96" cy="78" r="250" fill="url(#orbA)"/>
+  <circle cx="430" cy="430" r="220" fill="url(#orbB)"/>
+  <rect x="76" y="76" width="360" height="360" rx="88" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".2" stroke-width="2.5"/>
+  <rect x="85" y="85" width="342" height="342" rx="79" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.5"/>
+  <path d="M110 150 C 130 112, 168 92, 210 86" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
+  <g transform="rotate(-90 256 256)">
+    <circle cx="256" cy="256" r="112" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="14"/>
+    <circle cx="256" cy="256" r="112" fill="none" stroke="url(#arc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="703.72" stroke-dashoffset="168.9"/>
+  </g>
+  <circle cx="144.3" cy="249" r="13" fill="#ffffff" filter="url(#glow)"/>
+</svg>

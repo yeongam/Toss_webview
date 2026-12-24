@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-12-25T03:00:00+09:00",
+  "sample": true,
+  "items": [
+    {
+      "id": "sample-parcel-confirm",
+      "date": "2026-12-27",
+      "title": "샘플 · 택배 자동구매확정 확인",
+      "detail": "구매확정 전에 배송 상태와 제품을 한 번 더 확인",
+      "url": "",
+      "prompt": "택배 자동구매확정 일정에서 지금 챙겨야 할 것을 정리해 줘"
+    },
+    {
+      "id": "sample-survey-deadline",
+      "date": "2026-12-30",
+      "title": "샘플 · 연말 설문 제출 마감",
+      "detail": "간단한 연말 설문 제출 (약 2분 소요)",
+      "url": "",
+      "prompt": "연말 설문 제출 마감에서 지금 챙겨야 할 것을 정리해 줘"
+    },
+    {
+      "id": "sample-subscription-renewal",
+      "date": "2027-01-03",
+      "title": "샘플 · 구독 갱신일 체크",
+      "detail": "결제 예정인 구독 서비스와 금액 확인",
+      "url": "",
+      "prompt": "구독 갱신일 체크에서 지금 챙겨야 할 것을 정리해 줘"
+    }
+  ]
+}

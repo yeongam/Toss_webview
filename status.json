@@ -1,0 +1,20 @@
+{
+  "updatedAt": "2026-12-25T03:00:00+09:00",
+  "sample": true,
+  "openai": {
+    "label": "OpenAI API",
+    "balanceUsd": 10.00,
+    "maxUsd": 10.00,
+    "autoReload": false,
+    "note": "Sample data"
+  },
+  "claude": {
+    "label": "Claude Pro",
+    "percentUsed": 18,
+    "weeklyPercentUsed": 42,
+    "creditUsd": 15.00,
+    "windowLabel": "세션 18% · 주간 42%",
+    "resetLabel": "오전 5:00",
+    "note": "Sample data"
+  }
+}

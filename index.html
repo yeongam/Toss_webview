@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Dark monochrome Liquid Glass desk dashboard">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Desk">
+  <title>Desk · 대시보드</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+
+  <!-- Fonts: Pretendard Variable first, then Roboto (Latin) / Noto Sans KR (Hangul) fallbacks -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+  <!-- App styles (loaded after the webfonts so the font stack resolves cleanly) -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="orb orb-d"></span>
+  </div>
+  <div class="night-shade" aria-hidden="true"></div>
+
+  <div class="utility-bar" aria-label="유틸리티">
+    <button class="util-btn" id="dataBtn" type="button" title="데이터 연결 · 개인 agenda.json / status.json URL" aria-label="데이터 연결 설정" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 2.9v2.6M12 18.5v2.6M2.9 12h2.6M18.5 12h2.6M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button class="util-btn" id="moodBtn" type="button" title="배경 무드: 모노크롬 실버" aria-label="배경 무드 전환" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 3.6a8.4 8.4 0 0 1 0 16.8Z" fill="currentColor"/>
+      </svg>
+    </button>
+    <button class="util-btn" id="nightBtn" type="button" title="야간 디밍: 자동 (01:00–07:00)" aria-label="야간 디밍 전환" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.3 14.7A8.6 8.6 0 0 1 9.3 3.7a.55.55 0 0 0-.76-.68A9.6 9.6 0 1 0 21 15.46a.55.55 0 0 0-.7-.76Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="util-btn" id="wakeBtn" type="button" title="화면 켜짐 유지" aria-label="화면 켜짐 유지" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="wake-core" cx="12" cy="12" r="4" fill="currentColor" opacity=".5"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".85">
+          <path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"/>
+        </g>
+      </svg>
+    </button>
+    <button class="util-btn" id="fsBtn" type="button" title="전체화면" aria-label="전체화면" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5V4h5.5M20 9.5V4h-5.5M4 14.5V20h5.5M20 14.5V20h-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <main class="shell">
+    <!-- ================= Top row: Flip Clock / Inline Timer + Weather ================= -->
+    <section class="top-row">
+      <article class="card clock-card" id="clockCard" role="button" tabindex="0" aria-label="시계 — 탭하여 타이머로 전환">
+        <!-- Front face: 3D split-flap clock -->
+        <div class="clock-face clock-flip" id="clockFlip">
+          <span class="meridiem" id="flipMeridiem">AM</span>
+          <div class="flip-tiles">
+            <div class="flip-tile" id="flipHour" data-value="01">
+              <div class="flap-half half-top static-top"><span class="half-digit tile-digit" id="flipHourTop">01</span></div>
+              <div class="flap-half half-bottom static-bottom"><span class="half-digit tile-digit" id="flipHourBottom">01</span></div>
+              <div class="flap-half half-top flap-top" aria-hidden="true"><span class="half-digit tile-digit" id="flipHourTopFlap">01</span></div>
+              <div class="flap-half half-bottom flap-bottom" aria-hidden="true"><span class="half-digit tile-digit" id="flipHourBottomFlap">01</span></div>
+            </div>
+            <div class="flip-tile" id="flipMinute" data-value="28">
+              <div class="flap-half half-top static-top"><span class="half-digit tile-digit" id="flipMinuteTop">28</span></div>
+              <div class="flap-half half-bottom static-bottom"><span class="half-digit tile-digit" id="flipMinuteBottom">28</span></div>
+              <div class="flap-half half-top flap-top" aria-hidden="true"><span class="half-digit tile-digit" id="flipMinuteTopFlap">28</span></div>
+              <div class="flap-half half-bottom flap-bottom" aria-hidden="true"><span class="half-digit tile-digit" id="flipMinuteBottomFlap">28</span></div>
+            </div>
+          </div>
+          <span class="clock-date" id="flipDate">12.25 금</span>
+          <span class="seconds-pill" id="flipSeconds">:42</span>
+          <span class="mode-hint" id="clockHint">TIMER</span>
+        </div>
+
+        <!-- Back face: inline wheel timer -->
+        <div class="clock-face clock-timer" id="clockTimer" aria-hidden="true">
+          <div class="timer-top">
+            <span class="timer-status" id="timerStatus">TIMER</span>
+            <button class="timer-back" id="timerBack" type="button" aria-label="시계로 돌아가기">시계 ↩</button>
+          </div>
+          <div class="timer-stage">
+            <div class="timer-wheels" id="timerWheels">
+              <div class="wheel-col">
+                <span class="wheel-unit">MIN</span>
+                <div class="wheel" id="wheelMin" role="listbox" aria-label="분" tabindex="0"></div>
+              </div>
+              <span class="wheel-colon" aria-hidden="true">:</span>
+              <div class="wheel-col">
+                <span class="wheel-unit">SEC</span>
+                <div class="wheel" id="wheelSec" role="listbox" aria-label="초" tabindex="0"></div>
+              </div>
+              <div class="wheel-band" aria-hidden="true"></div>
+            </div>
+            <div class="timer-run" id="timerRun" aria-hidden="true">
+              <div class="timer-count" id="timerCount">01:00</div>
+              <div class="timer-progress"><div class="timer-progress-fill" id="timerProgressFill"></div></div>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button class="timer-btn primary" id="timerToggle" type="button">Start</button>
+            <button class="timer-btn" id="timerStop" type="button">Stop</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Weather card: Open-Meteo -->
+      <article class="card weather-card" id="weatherCard" aria-label="날씨">
+        <div class="weather-head">
+          <div class="city-group">
+            <button class="city-btn" id="cityBtn" type="button" aria-label="위치 변경">
+              <span id="cityName">부천시</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M9.5 7H17v7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="weather-icon" id="weatherIcon" aria-hidden="true"></div>
+        <div class="weather-temp" id="weatherTemp">--°</div>
+        <div class="weather-cond">
+          <span id="weatherCond">날씨 불러오는 중</span>
+          <span class="sep">·</span>
+          <span>체감 <span id="weatherFeels">--°</span></span>
+        </div>
+        <div class="weather-range">
+          <span id="rangeMin">--°</span>
+          <div class="range-track" aria-hidden="true"><div class="range-dot" id="rangeDot"></div></div>
+          <span id="rangeMax">--°</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= Media player card ================= -->
+    <section class="card media-card" id="mediaCard" aria-label="미디어 플레이어">
+      <div class="media-top">
+        <button class="media-badge" id="mediaBadge" type="button" aria-label="YouTube 열기">
+          <i class="dot"></i><span id="mediaSource">YOUTUBE</span>
+        </button>
+      </div>
+      <div class="media-body">
+        <button class="media-cover" id="mediaCover" type="button" aria-label="앨범 커버 — YouTube 열기">
+          <span class="cover-orb" id="coverOrb"></span>
+          <img id="mediaArt" alt="" hidden>
+        </button>
+        <div class="media-info">
+          <div class="media-title" id="mediaTitle" role="button" tabindex="0">YouTube 대기 중</div>
+          <div class="media-artist" id="mediaArtist">탭하여 YouTube 열기</div>
+          <div class="media-progress">
+            <div class="media-bar"><div class="media-fill" id="mediaFill"></div></div>
+            <div class="media-times">
+              <span id="mediaElapsed">0:00</span>
+              <span id="mediaDuration">0:00</span>
+            </div>
+          </div>
+          <div class="media-controls">
+            <button class="media-btn" id="mediaPrev" type="button" aria-label="이전 트랙">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 5h2.2v14H5.5zM19 5v14l-9.4-7z"/></svg>
+            </button>
+            <button class="media-btn play" id="mediaPlay" type="button" aria-label="재생">
+              <svg id="mediaPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+            </button>
+            <button class="media-btn" id="mediaNext" type="button" aria-label="다음 트랙">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 5H18.5v14h-2.2zM5 5l9.4 7L5 19z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button class="media-info-btn" id="mediaInfoBtn" type="button" aria-label="미디어 브리지 안내" aria-expanded="false">i</button>
+      <div class="media-drawer" id="mediaDrawer" hidden>
+        <p><b>네이티브 브리지</b> — Android WebView 래퍼의 NotificationListenerService가 아래 훅으로 재생 정보를 밀어 넣으면 카드가 실시간으로 갱신됩니다.</p>
+        <code>window.DeskMediaBridge.update({
+  source: "YOUTUBE",
+  title: "트랙 제목",
+  artist: "아티스트",
+  albumArt: "https://…/cover.jpg",
+  positionSec: 42,
+  durationSec: 210,
+  isPlaying: true,
+  contentIntentUrl: "https://…"
+});</code>
+        <p>브리지가 없을 때는 카드를 탭하면 YouTube가 열리고, 필요하면 같은 자리에 YouTube IFrame 플레이어 슬롯을 붙일 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= USAGE · AI (2 horizontal rows) ================= -->
+    <section class="card usage-card" id="usageCard" role="button" tabindex="0" aria-label="AI 사용량 한도 — 상세 보기">
+      <div class="usage-head">
+        <span class="card-label">USAGE · AI</span>
+        <span class="usage-stamp" id="usageStamp"><i class="dot"></i><span id="usageStampText">LIVE</span></span>
+      </div>
+      <div class="usage-rows" id="usageRows">
+        <div class="usage-row" id="usageRowOpenai">
+          <span class="usage-name">
+            <b id="usageOpenaiLabel">OpenAI API</b>
+            <i id="usageOpenaiNote">—</i>
+          </span>
+          <div class="usage-bar"><div class="usage-fill" id="usageOpenaiFill"></div></div>
+          <span class="usage-value"><b id="usageOpenaiValue">—</b></span>
+        </div>
+        <div class="usage-row" id="usageRowClaude">
+          <span class="usage-name">
+            <b id="usageClaudeLabel">Claude</b>
+            <i id="usageClaudeSub">세션 확인 중</i>
+          </span>
+          <div class="usage-bar is-idle" id="usageClaudeBar"><div class="usage-fill" id="usageClaudeFill"></div></div>
+          <span class="usage-value"><b id="usageClaudeValue">—</b><i id="usageClaudeCredit"></i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Compact Upcoming / Buddy Sync (2 rows) ================= -->
+    <section class="card agenda-card" id="agendaCard" role="button" tabindex="0" aria-label="다가오는 일정 — 전체 일정 보기">
+      <div class="agenda-head">
+        <span class="card-label">UPCOMING · 알림</span>
+        <button class="glass-pill buddy-pill" id="buddyPill" type="button" aria-label="버디 싱크 — 전체 일정 보기">
+          <i class="dot"></i><span>BUDDY SYNC</span><span class="pill-mode sample" id="buddyMode" title="샘플 데이터">SAMPLE</span><span class="pill-count" id="agendaCount" hidden>+1</span>
+        </button>
+      </div>
+      <div class="agenda-list compact" id="agendaList">
+        <div class="agenda-empty">일정을 불러오는 중…</div>
+      </div>
+    </section>
+
+    <!-- ================= Stock ticker (slim horizontal pills) ================= -->
+    <section class="ticker-section" aria-label="주식 티커">
+      <div class="section-label">TICKER · <span id="tickerCount">10</span></div>
+      <div class="ticker-mask" id="tickerMask">
+        <div class="ticker-track" id="tickerTrack">
+          <div class="ticker-loading">시세를 불러오는 중…</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Modal ================= -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="닫기">×</button>
+      <div class="modal-head" id="modalHead"></div>
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
