@@ -6,7 +6,7 @@
  * pass straight through, never awaited or cached here, so offline the app shell
  * still loads and simply falls back through the font stack.
  */
-const CACHE = 'desk-shell-v5';
+const CACHE = 'desk-shell-v6';
 const SHELL = [
   './',
   './index.html',

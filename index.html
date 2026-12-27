@@ -11,6 +11,26 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Desk">
   <title>Desk · 대시보드</title>
+  <script>
+    /* Early (pre-paint) detection of mobile Firefox (Gecko/WebRender) so the
+       flicker-mitigation CSS in styles.css applies before first paint (no FOUC).
+       - Firefox Android/Tablet UA contains both "Firefox/" and Android/Mobile/Tablet.
+       - Firefox Android in “desktop site” mode may drop Android/Mobile/Tablet from
+         the UA, so ARM Linux platform + touch points is caught as well.
+       - iOS Firefox (FxiOS) is WebKit and has no "Firefox/" token, so it is excluded. */
+    (function () {
+      try {
+        var ua = navigator.userAgent || '';
+        var platform = navigator.platform || '';
+        var isGeckoFirefox = /Firefox\//i.test(ua);
+        var isMobileUa = /Android|Mobile|Tablet/i.test(ua);
+        var isArmTouchLinux = (navigator.maxTouchPoints || 0) > 0 && /Linux/i.test(platform) && /arm|aarch64/i.test(platform);
+        if (isGeckoFirefox && (isMobileUa || isArmTouchLinux)) {
+          document.documentElement.classList.add('is-firefox-mobile');
+        }
+      } catch (_) { /* ignore */ }
+    })();
+  </script>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">

@@ -15,6 +15,19 @@
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : { matches: false };
 
+  /* Mobile Firefox (Gecko/WebRender on Android phone/tablet) flicker mitigation.
+     index.html adds the class pre-paint; this keeps it applied even if the inline
+     script was skipped. FxiOS (iOS WebKit) has no "Firefox/" token and is excluded. */
+  const FIREFOX_MOBILE = (() => {
+    const ua = navigator.userAgent || '';
+    const platform = navigator.platform || '';
+    const isGeckoFirefox = /Firefox\//i.test(ua);
+    const isMobileUa = /Android|Mobile|Tablet/i.test(ua);
+    const isArmTouchLinux = (navigator.maxTouchPoints || 0) > 0 && /Linux/i.test(platform) && /arm|aarch64/i.test(platform);
+    return isGeckoFirefox && (isMobileUa || isArmTouchLinux);
+  })();
+  if (FIREFOX_MOBILE) document.documentElement.classList.add('is-firefox-mobile');
+
   function div(className, text) {
     const el = document.createElement('div');
     if (className) el.className = className;
@@ -218,7 +231,7 @@
       const first = lastClock.second === '';
       lastClock.second = secStr;
       clockEls.flipSeconds.textContent = ':' + secStr;
-      if (!first && !REDUCED_MOTION.matches) {
+      if (!first && !REDUCED_MOTION.matches && !FIREFOX_MOBILE) {
         clockEls.flipSeconds.classList.remove('tick');
         void clockEls.flipSeconds.offsetWidth;
         clockEls.flipSeconds.classList.add('tick');
