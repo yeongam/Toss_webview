@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:01:41Z",
+  "updatedAt": "2026-12-27T18:12:37Z",
   "source": "Yahoo Finance",
   "stocks": [
     {
@@ -192,8 +192,8 @@
       "previousClose": 180800.0,
       "change": 2900.0,
       "changePercent": 1.6,
-      "dayLow": 181600.0,
-      "dayHigh": 185000.0,
+      "dayLow": 0.0,
+      "dayHigh": 0.0,
       "sparkline": [
         189400.0,
         171300.0,
@@ -218,8 +218,8 @@
       "previousClose": 1177000.0,
       "change": 1000.0,
       "changePercent": 0.08,
-      "dayLow": 1171000.0,
-      "dayHigh": 1208000.0,
+      "dayLow": 0.0,
+      "dayHigh": 0.0,
       "sparkline": [
         1158000.0,
         1053000.0,
@@ -244,8 +244,8 @@
       "previousClose": 156800.0,
       "change": 1700.0,
       "changePercent": 1.08,
-      "dayLow": 157500.0,
-      "dayHigh": 161200.0,
+      "dayLow": 0.0,
+      "dayHigh": 0.0,
       "sparkline": [
         156100.0,
         160200.0,
