@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:58:20Z",
+  "updatedAt": "2027-01-02T14:23:38Z",
   "source": "Yahoo Finance",
   "stocks": [
     {
@@ -62,7 +62,7 @@
       "previousClose": 462.17,
       "change": -4.86,
       "changePercent": -1.05,
-      "dayLow": 452.99,
+      "dayLow": 452.97,
       "dayHigh": 462.6,
       "sparkline": [
         475.46,
@@ -114,7 +114,7 @@
       "previousClose": 282.05,
       "change": -0.8,
       "changePercent": -0.28,
-      "dayLow": 277.95,
+      "dayLow": 277.96,
       "dayHigh": 281.88,
       "sparkline": [
         299.98,
